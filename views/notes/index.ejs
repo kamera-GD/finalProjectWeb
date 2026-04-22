@@ -1,0 +1,123 @@
+<% const isDark = preferences.theme === 'dark'; %>
+<% const noteColor = preferences.noteColor || '#ffffff'; %>
+<% const hasCustomColor = noteColor !== '#ffffff'; %>
+
+<div class="p-4 md:p-6 lg:p-8 fade-in">
+  <!-- Toolbar -->
+  <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+    <div class="flex items-center gap-3 flex-wrap">
+      <a href="/notes/new" class="btn-primary" id="btn-new-note">
+        <i class="fas fa-plus"></i>
+        <span>Ghi chú mới</span>
+      </a>
+      <% if (activeLabel) { %>
+        <a href="/notes" class="btn-secondary text-xs"><i class="fas fa-times"></i> Xóa bộ lọc</a>
+      <% } %>
+    </div>
+    <div class="flex items-center gap-3 w-full sm:w-auto">
+      <div class="relative flex-1 sm:w-72">
+        <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 <%= isDark ? 'text-surface-500' : 'text-surface-400' %> text-sm"></i>
+        <input type="text" id="search-input" placeholder="Tìm kiếm ghi chú..." value="<%= search %>" class="input-field pl-10 pr-4 py-2.5 text-sm">
+      </div>
+      <div class="flex <%= isDark ? 'bg-surface-800 border-surface-700' : 'bg-surface-100 border-surface-200' %> border rounded-xl p-1">
+        <button onclick="setView('grid')" id="btn-grid-view" class="w-9 h-8 rounded-lg flex items-center justify-center transition-all <%= viewMode === 'grid' ? 'bg-primary-500 text-white shadow-md' : (isDark ? 'text-surface-400 hover:text-white' : 'text-surface-500 hover:text-surface-900') %>">
+          <i class="fas fa-th text-xs"></i>
+        </button>
+        <button onclick="setView('list')" id="btn-list-view" class="w-9 h-8 rounded-lg flex items-center justify-center transition-all <%= viewMode === 'list' ? 'bg-primary-500 text-white shadow-md' : (isDark ? 'text-surface-400 hover:text-white' : 'text-surface-500 hover:text-surface-900') %>">
+          <i class="fas fa-list text-xs"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notes -->
+  <% if (notes.length === 0) { %>
+    <div class="flex flex-col items-center justify-center py-20 text-center">
+      <div class="w-20 h-20 rounded-2xl <%= isDark ? 'bg-surface-800' : 'bg-surface-100' %> flex items-center justify-center mb-5">
+        <i class="fas fa-sticky-note text-3xl <%= isDark ? 'text-surface-600' : 'text-surface-300' %>"></i>
+      </div>
+      <h3 class="text-lg font-semibold <%= isDark ? 'text-surface-300' : 'text-surface-700' %> mb-2">Chưa có ghi chú nào</h3>
+      <p class="text-sm <%= isDark ? 'text-surface-500' : 'text-surface-400' %> mb-5">Tạo ghi chú đầu tiên để bắt đầu</p>
+      <a href="/notes/new" class="btn-primary"><i class="fas fa-plus"></i> Tạo ghi chú</a>
+    </div>
+  <% } else if (viewMode === 'grid') { %>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+      <% notes.forEach(function(note, i) { %>
+        <div class="note-card rounded-2xl border overflow-hidden slide-up <%= note.is_pinned ? (isDark ? 'border-amber-500/30' : 'border-amber-300') : (isDark ? 'border-surface-700' : 'border-surface-200') %>" style="animation-delay:<%= i * 0.05 %>s;<% if (hasCustomColor) { %> background-color: <%= isDark ? noteColor + '18' : noteColor %>;<% } else if (!isDark) { %> background-color: rgba(255,255,255,0.85);<% } else { %> background-color: rgba(30,41,59,0.85);<% } %>" data-note-id="<%= note.id %>">
+          <div class="p-5">
+            <div class="flex items-start justify-between mb-3">
+              <div class="flex items-center gap-2">
+                <% if (note.is_pinned) { %><span class="text-amber-500"><i class="fas fa-thumbtack text-xs"></i></span><% } %>
+                <% if (note.is_password_protected) { %><span class="text-primary-500"><i class="fas fa-lock text-xs"></i></span><% } %>
+              </div>
+              <div class="flex items-center gap-1">
+                <button onclick="togglePin(<%= note.id %>)" class="w-7 h-7 rounded-lg flex items-center justify-center transition-all <%= isDark ? 'hover:bg-surface-700 text-surface-500 hover:text-amber-400' : 'hover:bg-surface-100 text-surface-400 hover:text-amber-500' %>" title="<%= note.is_pinned ? 'Bỏ ghim' : 'Ghim' %>">
+                  <i class="fas fa-thumbtack text-xs"></i>
+                </button>
+                <button onclick="confirmDelete(<%= note.id %>)" class="w-7 h-7 rounded-lg flex items-center justify-center transition-all <%= isDark ? 'hover:bg-red-950 text-surface-500 hover:text-red-400' : 'hover:bg-red-50 text-surface-400 hover:text-red-500' %>" title="Xóa">
+                  <i class="fas fa-trash text-xs"></i>
+                </button>
+              </div>
+            </div>
+            <a href="/notes/<%= note.id %>/edit" class="block group">
+              <h3 class="font-semibold text-sm mb-2 <%= isDark ? 'text-surface-100 group-hover:text-primary-400' : 'text-surface-800 group-hover:text-primary-600' %> transition-colors truncate"><%= note.title || 'Chưa có tiêu đề' %></h3>
+              <p class="text-xs <%= isDark ? 'text-surface-400' : 'text-surface-500' %> line-clamp-3 mb-3 font-size-<%= preferences.fontSize %>"><%= note.content ? note.content.replace(/<[^>]*>/g, '').substring(0, 150) : 'Không có nội dung' %></p>
+            </a>
+            <% if (note.thumbnail) { %>
+              <div class="mb-3 rounded-lg overflow-hidden">
+                <img src="<%= note.thumbnail %>" class="w-full h-28 object-cover" alt="">
+              </div>
+            <% } %>
+            <% if (note.label_names) { %>
+              <div class="flex flex-wrap gap-1.5 mb-3">
+                <% note.label_names.split(', ').forEach(function(l) { %>
+                  <span class="text-[10px] font-medium px-2 py-0.5 rounded-full <%= isDark ? 'bg-primary-900/40 text-primary-300' : 'bg-primary-50 text-primary-600' %>"><%= l %></span>
+                <% }); %>
+              </div>
+            <% } %>
+            <p class="text-[10px] <%= isDark ? 'text-surface-600' : 'text-surface-400' %>"><%= new Date(note.updated_at).toLocaleDateString('vi-VN', {month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'}) %></p>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  <% } else { %>
+    <div class="space-y-2">
+      <% notes.forEach(function(note, i) { %>
+        <a href="/notes/<%= note.id %>/edit" class="note-card flex items-center gap-4 p-4 rounded-xl border <%= isDark ? 'border-surface-700' : 'border-surface-200' %> slide-up" style="animation-delay:<%= i * 0.03 %>s;<% if (hasCustomColor) { %> background-color: <%= isDark ? noteColor + '18' : noteColor %>;<% } else if (!isDark) { %> background-color: rgba(255,255,255,0.85);<% } else { %> background-color: rgba(30,41,59,0.85);<% } %>" data-note-id="<%= note.id %>">
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1">
+              <% if (note.is_pinned) { %><i class="fas fa-thumbtack text-amber-500 text-xs"></i><% } %>
+              <% if (note.is_password_protected) { %><i class="fas fa-lock text-primary-500 text-xs"></i><% } %>
+              <h3 class="font-semibold text-sm truncate <%= isDark ? 'text-surface-100' : 'text-surface-800' %>"><%= note.title || 'Chưa có tiêu đề' %></h3>
+            </div>
+            <p class="text-xs <%= isDark ? 'text-surface-400' : 'text-surface-500' %> truncate font-size-<%= preferences.fontSize %>"><%= note.content ? note.content.replace(/<[^>]*>/g, '').substring(0, 100) : 'Không có nội dung' %></p>
+          </div>
+          <div class="text-xs <%= isDark ? 'text-surface-500' : 'text-surface-400' %> whitespace-nowrap"><%= new Date(note.updated_at).toLocaleDateString('vi-VN', {month: 'short', day: 'numeric'}) %></div>
+          <div class="flex gap-1">
+            <button onclick="event.preventDefault();togglePin(<%= note.id %>)" class="w-7 h-7 rounded-lg flex items-center justify-center transition-all <%= isDark ? 'hover:bg-surface-700 text-surface-500' : 'hover:bg-surface-100 text-surface-400' %>"><i class="fas fa-thumbtack text-xs"></i></button>
+            <button onclick="event.preventDefault();confirmDelete(<%= note.id %>)" class="w-7 h-7 rounded-lg flex items-center justify-center transition-all <%= isDark ? 'hover:bg-red-950 text-surface-500' : 'hover:bg-red-50 text-surface-400' %>"><i class="fas fa-trash text-xs"></i></button>
+          </div>
+        </a>
+      <% }); %>
+    </div>
+  <% } %>
+</div>
+
+<!-- Delete confirmation modal -->
+<div id="delete-modal" class="modal-overlay" style="display:none;">
+  <div class="modal-content">
+    <div class="text-center">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-red-100 flex items-center justify-center mb-4">
+        <i class="fas fa-trash-alt text-red-500 text-xl"></i>
+      </div>
+      <h3 class="text-lg font-bold mb-2">Xóa ghi chú</h3>
+      <p class="text-sm text-surface-500 mb-6">Bạn có chắc chắn? Hành động này không thể hoàn tác.</p>
+      <div class="flex gap-3">
+        <button onclick="closeDeleteModal()" class="btn-secondary flex-1">Hủy</button>
+        <button onclick="executeDelete()" class="btn-danger flex-1" id="btn-confirm-delete">Xóa</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/noteActions.js"></script>

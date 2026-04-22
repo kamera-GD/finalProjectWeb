@@ -1,0 +1,60 @@
+<% const isDark = preferences.theme === 'dark'; %>
+<% const colors = ['#ffffff','#fef3c7','#dcfce7','#dbeafe','#f3e8ff','#fce7f3','#ffe4e6']; %>
+
+<div class="p-4 md:p-6 lg:p-8 max-w-lg mx-auto fade-in">
+  <div class="glass-card rounded-2xl p-6">
+    <h2 class="text-xl font-bold mb-6">Tùy chỉnh</h2>
+    <% if (typeof error !== 'undefined' && error && error.length > 0) { %>
+      <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl mb-4 text-sm"><i class="fas fa-exclamation-circle mr-2"></i><%= error %></div>
+    <% } %>
+    <% if (typeof success !== 'undefined' && success && success.length > 0) { %>
+      <div class="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-xl mb-4 text-sm"><i class="fas fa-check-circle mr-2"></i><%= success %></div>
+    <% } %>
+    <form action="/preferences" method="POST" class="space-y-6">
+      <div>
+        <label class="block text-sm font-semibold mb-3">Giao diện</label>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="cursor-pointer">
+            <input type="radio" name="theme" value="light" <%= preferences.theme === 'light' ? 'checked' : '' %> class="hidden peer">
+            <div class="flex items-center gap-3 p-4 rounded-xl border-2 transition-all peer-checked:border-primary-500 <%= isDark ? 'border-surface-600 hover:border-surface-500 peer-checked:bg-primary-900/30' : 'border-surface-200 hover:border-surface-300 peer-checked:bg-primary-50' %>">
+              <i class="fas fa-sun text-amber-500"></i>
+              <span class="text-sm font-medium">Sáng</span>
+            </div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="theme" value="dark" <%= preferences.theme === 'dark' ? 'checked' : '' %> class="hidden peer">
+            <div class="flex items-center gap-3 p-4 rounded-xl border-2 transition-all peer-checked:border-primary-500 <%= isDark ? 'border-surface-600 hover:border-surface-500 peer-checked:bg-primary-900/30' : 'border-surface-200 hover:border-surface-300 peer-checked:bg-primary-50' %>">
+              <i class="fas fa-moon text-primary-400"></i>
+              <span class="text-sm font-medium">Tối</span>
+            </div>
+          </label>
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-semibold mb-3">Cỡ chữ ghi chú</label>
+        <div class="grid grid-cols-3 gap-3">
+          <% [['small','Nhỏ'],['medium','Vừa'],['large','Lớn']].forEach(function(item) { %>
+            <label class="cursor-pointer">
+              <input type="radio" name="fontSize" value="<%= item[0] %>" <%= preferences.fontSize === item[0] ? 'checked' : '' %> class="hidden peer">
+              <div class="text-center p-3 rounded-xl border-2 transition-all peer-checked:border-primary-500 <%= isDark ? 'border-surface-600 hover:border-surface-500 peer-checked:bg-primary-900/30' : 'border-surface-200 hover:border-surface-300 peer-checked:bg-primary-50' %>">
+                <span class="text-sm font-medium"><%= item[1] %></span>
+              </div>
+            </label>
+          <% }); %>
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-semibold mb-3">Màu ghi chú mặc định</label>
+        <div class="flex gap-3 flex-wrap">
+          <% colors.forEach(function(c) { %>
+            <label class="cursor-pointer">
+              <input type="radio" name="noteColor" value="<%= c %>" <%= preferences.noteColor === c ? 'checked' : '' %> class="hidden peer">
+              <div class="w-10 h-10 rounded-xl border-2 transition-all peer-checked:border-primary-500 peer-checked:scale-110 <%= isDark ? 'border-surface-600' : 'border-surface-200' %>" style="background:<%= c %>"></div>
+            </label>
+          <% }); %>
+        </div>
+      </div>
+      <button type="submit" class="btn-primary">Lưu tùy chỉnh</button>
+    </form>
+  </div>
+</div>
