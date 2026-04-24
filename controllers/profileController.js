@@ -6,12 +6,12 @@ module.exports = {
     try {
       const user = await User.findById(req.session.userId);
       res.render('profile/view', { 
-        title: 'My Profile - NoteKeep',
+        title: 'Hồ sơ - Note Web',
         user 
       });
     } catch (err) {
       console.error('Profile error:', err);
-      req.flash('error', 'An error occurred');
+      req.flash('error', 'Đã xảy ra lỗi');
       res.redirect('/notes');
     }
   },
@@ -21,7 +21,7 @@ module.exports = {
     try {
       const user = await User.findById(req.session.userId);
       res.render('profile/edit', { 
-        title: 'Edit Profile - NoteKeep',
+        title: 'Chỉnh sửa hồ sơ - Note Web',
         user,
         error: req.flash('error'),
         success: req.flash('success')
@@ -39,11 +39,11 @@ module.exports = {
       const avatar = req.file ? `/uploads/avatars/${req.file.filename}` : null;
       
       await User.updateProfile(req.session.userId, { displayName, avatar });
-      req.flash('success', 'Profile updated successfully');
+      req.flash('success', 'Cập nhật hồ sơ thành công');
       res.redirect('/profile');
     } catch (err) {
       console.error('Update profile error:', err);
-      req.flash('error', 'Failed to update profile');
+      req.flash('error', 'Không thể cập nhật hồ sơ');
       res.redirect('/profile/edit');
     }
   },
@@ -51,7 +51,7 @@ module.exports = {
   // GET /profile/change-password
   getChangePassword: (req, res) => {
     res.render('profile/change-password', { 
-      title: 'Change Password - NoteKeep',
+      title: 'Đổi mật khẩu - Note Web',
       error: req.flash('error'),
       success: req.flash('success')
     });
@@ -63,12 +63,12 @@ module.exports = {
       const { currentPassword, newPassword, confirmNewPassword } = req.body;
       
       if (newPassword !== confirmNewPassword) {
-        req.flash('error', 'New passwords do not match');
+        req.flash('error', 'Mật khẩu mới không khớp');
         return res.redirect('/profile/change-password');
       }
 
       if (newPassword.length < 6) {
-        req.flash('error', 'Password must be at least 6 characters');
+        req.flash('error', 'Mật khẩu phải có ít nhất 6 ký tự');
         return res.redirect('/profile/change-password');
       }
 
@@ -76,16 +76,16 @@ module.exports = {
       const valid = await User.verifyPassword(currentPassword, user.password_hash);
       
       if (!valid) {
-        req.flash('error', 'Current password is incorrect');
+        req.flash('error', 'Mật khẩu hiện tại không đúng');
         return res.redirect('/profile/change-password');
       }
 
       await User.changePassword(req.session.userId, newPassword);
-      req.flash('success', 'Password changed successfully');
+      req.flash('success', 'Đổi mật khẩu thành công');
       res.redirect('/profile');
     } catch (err) {
       console.error('Change password error:', err);
-      req.flash('error', 'Failed to change password');
+      req.flash('error', 'Không thể đổi mật khẩu');
       res.redirect('/profile/change-password');
     }
   }

@@ -2,7 +2,7 @@
 
 <div class="p-4 md:p-6 lg:p-8 max-w-lg mx-auto fade-in">
   <div class="glass-card rounded-2xl p-6">
-    <h2 class="text-xl font-bold mb-6">Edit Profile</h2>
+    <h2 class="text-xl font-bold mb-6">Chỉnh sửa hồ sơ</h2>
     <% if (typeof error !== 'undefined' && error && error.length > 0) { %>
       <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl mb-4 text-sm"><i class="fas fa-exclamation-circle mr-2"></i><%= error %></div>
     <% } %>
@@ -22,13 +22,13 @@
         </div>
         <div class="flex-1">
           <label class="btn-secondary text-xs cursor-pointer">
-            <i class="fas fa-camera"></i> Change Avatar
+            <i class="fas fa-camera"></i> Đổi ảnh đại diện
             <input type="file" name="avatar" accept="image/*" class="hidden" onchange="if(this.files[0]){const r=new FileReader();r.onload=e=>{document.getElementById('avatar-container').innerHTML='<img src='+e.target.result+' class=w-full\x20h-full\x20object-cover>'};r.readAsDataURL(this.files[0])}">
           </label>
         </div>
       </div>
       <div>
-        <label class="block text-sm font-semibold mb-2">Display Name</label>
+        <label class="block text-sm font-semibold mb-2">Tên hiển thị</label>
         <input type="text" name="displayName" value="<%= user.display_name %>" class="input-field" required>
       </div>
       <div>
@@ -36,8 +36,8 @@
         <input type="email" value="<%= user.email %>" class="input-field opacity-60" disabled>
       </div>
       <div class="flex gap-3">
-        <button type="submit" class="btn-primary" id="btn-save-profile">Save Changes</button>
-        <a href="/profile" class="btn-secondary">Cancel</a>
+        <button type="submit" class="btn-primary" id="btn-save-profile">Lưu thay đổi</button>
+        <a href="/profile" class="btn-secondary">Hủy</a>
       </div>
     </form>
   </div>

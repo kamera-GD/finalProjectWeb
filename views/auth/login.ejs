@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Login to NoteKeep - Your modern note management app">
-  <title>Login - NoteKeep</title>
+  <meta name="description" content="Đăng nhập vào Note Web - Ứng dụng quản lý ghi chú">
+  <title>Đăng nhập - Note Web</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -25,8 +25,8 @@
       <div class="w-16 h-16 mx-auto rounded-2xl bg-white/10 backdrop-blur-xl flex items-center justify-center mb-4 shadow-2xl">
         <i class="fas fa-feather-alt text-white text-2xl"></i>
       </div>
-      <h1 class="text-3xl font-bold text-white mb-2">Welcome back</h1>
-      <p class="text-primary-200 text-sm">Sign in to your NoteKeep account</p>
+      <h1 class="text-3xl font-bold text-white mb-2">Chào mừng trở lại</h1>
+      <p class="text-primary-200 text-sm">Đăng nhập vào tài khoản Note Web của bạn</p>
     </div>
 
     <!-- Login form -->
@@ -47,17 +47,17 @@
 
       <form action="/auth/login" method="POST" class="space-y-5">
         <div>
-          <label for="email" class="block text-sm font-semibold text-white/80 mb-2">Email address</label>
+          <label for="email" class="block text-sm font-semibold text-white/80 mb-2">Địa chỉ email</label>
           <div class="relative">
             <i class="fas fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-surface-400 text-sm"></i>
             <input type="email" id="email" name="email" required
                    class="w-full pl-11 pr-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/40 focus:border-white/50 focus:bg-white/15 outline-none transition-all"
-                   placeholder="you@example.com">
+                   placeholder="email@example.com">
           </div>
         </div>
 
         <div>
-          <label for="password" class="block text-sm font-semibold text-white/80 mb-2">Password</label>
+          <label for="password" class="block text-sm font-semibold text-white/80 mb-2">Mật khẩu</label>
           <div class="relative">
             <i class="fas fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-surface-400 text-sm"></i>
             <input type="password" id="password" name="password" required
@@ -67,19 +67,19 @@
         </div>
 
         <div class="flex items-center justify-end">
-          <a href="/auth/forgot-password" class="text-sm text-primary-200 hover:text-white transition-colors font-medium">Forgot password?</a>
+          <a href="/auth/forgot-password" class="text-sm text-primary-200 hover:text-white transition-colors font-medium">Quên mật khẩu?</a>
         </div>
 
         <button type="submit" id="btn-login" class="w-full py-3 rounded-xl bg-white text-primary-700 font-bold text-sm hover:bg-primary-50 transition-all duration-300 hover:shadow-lg hover:shadow-white/20">
-          Sign In
+          Đăng nhập
         </button>
       </form>
     </div>
 
     <!-- Register link -->
     <p class="text-center mt-6 text-primary-200 text-sm">
-      Don't have an account? 
-      <a href="/auth/register" class="text-white font-semibold hover:underline">Create one</a>
+      Chưa có tài khoản? 
+      <a href="/auth/register" class="text-white font-semibold hover:underline">Tạo tài khoản</a>
     </p>
   </div>
 </body>
