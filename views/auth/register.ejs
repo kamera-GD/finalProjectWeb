@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Register - NoteKeep</title>
+  <title>Đăng ký - Note Web</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="/css/output.css">
@@ -18,8 +18,8 @@
       <div class="w-16 h-16 mx-auto rounded-2xl bg-white/10 backdrop-blur-xl flex items-center justify-center mb-4 shadow-2xl">
         <i class="fas fa-feather-alt text-white text-2xl"></i>
       </div>
-      <h1 class="text-3xl font-bold text-white mb-2">Create account</h1>
-      <p class="text-primary-200 text-sm">Start organizing your notes today</p>
+      <h1 class="text-3xl font-bold text-white mb-2">Tạo tài khoản</h1>
+      <p class="text-primary-200 text-sm">Bắt đầu quản lý ghi chú của bạn ngay hôm nay</p>
     </div>
     <div class="glass rounded-2xl p-8 shadow-2xl">
       <% if (typeof error !== 'undefined' && error && error.length > 0) { %>
@@ -30,40 +30,40 @@
       <% } %>
       <form action="/auth/register" method="POST" class="space-y-4">
         <div>
-          <label for="email" class="block text-sm font-semibold text-white/80 mb-2">Email address</label>
+          <label for="email" class="block text-sm font-semibold text-white/80 mb-2">Địa chỉ email</label>
           <div class="relative">
             <i class="fas fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-surface-400 text-sm"></i>
-            <input type="email" id="email" name="email" required class="w-full pl-11 pr-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/40 focus:border-white/50 focus:bg-white/15 outline-none transition-all" placeholder="you@example.com">
+            <input type="email" id="email" name="email" required class="w-full pl-11 pr-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/40 focus:border-white/50 focus:bg-white/15 outline-none transition-all" placeholder="email@example.com">
           </div>
         </div>
         <div>
-          <label for="displayName" class="block text-sm font-semibold text-white/80 mb-2">Display name</label>
+          <label for="displayName" class="block text-sm font-semibold text-white/80 mb-2">Tên hiển thị</label>
           <div class="relative">
             <i class="fas fa-user absolute left-4 top-1/2 -translate-y-1/2 text-surface-400 text-sm"></i>
-            <input type="text" id="displayName" name="displayName" required class="w-full pl-11 pr-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/40 focus:border-white/50 focus:bg-white/15 outline-none transition-all" placeholder="John Doe">
+            <input type="text" id="displayName" name="displayName" required class="w-full pl-11 pr-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/40 focus:border-white/50 focus:bg-white/15 outline-none transition-all" placeholder="Nguyễn Văn A">
           </div>
         </div>
         <div>
-          <label for="password" class="block text-sm font-semibold text-white/80 mb-2">Password</label>
+          <label for="password" class="block text-sm font-semibold text-white/80 mb-2">Mật khẩu</label>
           <div class="relative">
             <i class="fas fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-surface-400 text-sm"></i>
-            <input type="password" id="password" name="password" required minlength="6" class="w-full pl-11 pr-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/40 focus:border-white/50 focus:bg-white/15 outline-none transition-all" placeholder="Min 6 characters">
+            <input type="password" id="password" name="password" required minlength="6" class="w-full pl-11 pr-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/40 focus:border-white/50 focus:bg-white/15 outline-none transition-all" placeholder="Tối thiểu 6 ký tự">
           </div>
         </div>
         <div>
-          <label for="confirmPassword" class="block text-sm font-semibold text-white/80 mb-2">Confirm password</label>
+          <label for="confirmPassword" class="block text-sm font-semibold text-white/80 mb-2">Xác nhận mật khẩu</label>
           <div class="relative">
             <i class="fas fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-surface-400 text-sm"></i>
-            <input type="password" id="confirmPassword" name="confirmPassword" required minlength="6" class="w-full pl-11 pr-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/40 focus:border-white/50 focus:bg-white/15 outline-none transition-all" placeholder="Re-enter password">
+            <input type="password" id="confirmPassword" name="confirmPassword" required minlength="6" class="w-full pl-11 pr-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/40 focus:border-white/50 focus:bg-white/15 outline-none transition-all" placeholder="Nhập lại mật khẩu">
           </div>
         </div>
         <button type="submit" id="btn-register" class="w-full py-3 rounded-xl bg-white text-primary-700 font-bold text-sm hover:bg-primary-50 transition-all duration-300 hover:shadow-lg hover:shadow-white/20 mt-2">
-          Create Account
+          Tạo tài khoản
         </button>
       </form>
     </div>
     <p class="text-center mt-6 text-primary-200 text-sm">
-      Already have an account? <a href="/auth/login" class="text-white font-semibold hover:underline">Sign in</a>
+      Đã có tài khoản? <a href="/auth/login" class="text-white font-semibold hover:underline">Đăng nhập</a>
     </p>
   </div>
 </body>

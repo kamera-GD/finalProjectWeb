@@ -107,8 +107,8 @@ class User {
   static async getPreferences(id) {
     const [rows] = await pool.execute('SELECT preferences FROM users WHERE id = ?', [id]);
     if (rows[0] && rows[0].preferences) {
-      return typeof rows[0].preferences === 'string' 
-        ? JSON.parse(rows[0].preferences) 
+      return typeof rows[0].preferences === 'string'
+        ? JSON.parse(rows[0].preferences)
         : rows[0].preferences;
     }
     return { fontSize: 'medium', noteColor: '#ffffff', theme: 'light' };
