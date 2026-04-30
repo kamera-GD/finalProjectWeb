@@ -1,4 +1,6 @@
-CREATE DATABASE IF NOT EXISTS note_app CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE IF NOT EXISTS note_app
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
 
 USE note_app;
 
@@ -60,3 +62,15 @@ CREATE TABLE IF NOT EXISTS note_labels (
   FOREIGN KEY (note_id) REFERENCES notes(id) ON DELETE CASCADE,
   FOREIGN KEY (label_id) REFERENCES labels(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
+
+INSERT INTO users (
+  email,
+  display_name,
+  password_hash,
+  is_activated
+) VALUES (
+  'admin@gmail.com',
+  'admin',
+  '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36t2yQe6hw2yY7jH9MuNo7e',
+  1
+);
